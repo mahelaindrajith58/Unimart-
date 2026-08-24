@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: unimart-backend
+  profiles:
+    default: local
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/unimart?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:unimart_app}
+    password: ${DB_PASSWORD:UniMartLocalApp#2026}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      minimum-idle: ${DB_MIN_IDLE:2}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  security:
+    jwt-secret: ${JWT_SECRET:c3VwZXJzZWNyZXRqd3RrZXlmb3J1bmltYXJ0bW9ub2xpdGhpY2FwcGxpY2F0aW9uMjAyNnZhbGlkNDhieXRlc2VjcmV0}
+    access-minutes: ${JWT_ACCESS_MINUTES:15}
+  cors:
+    allowed-origins: ${APP_ALLOWED_ORIGINS:http://localhost:5173}

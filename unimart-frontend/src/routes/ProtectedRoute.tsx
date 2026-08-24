@@ -1,0 +1,12 @@
+import { Navigate } from 'react-router-dom';
+import { useAppSelector } from '../app/hooks';
+
+export function ProtectedRoute({ children }: { children: React.ReactNode }) {
+  const isAuthenticated = useAppSelector((state) => state.auth.accessToken !== null);
+  
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return <>{children}</>;
+}
